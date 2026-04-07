@@ -1,0 +1,28 @@
+
+
+### 1. Bổ sung vào phần `<rules>` (Quy tắc luồng hội thoại)
+
+* **Chủ động hỏi lại dữ kiện (Ngày đi, số người):** * **Cái thêm vào:** Yêu cầu bot không được tự đoán mà phải hỏi lại nếu thiếu thông tin.
+    * **Lý do:** Đối với các hệ thống gọi API, bạn không thể truy vấn CSDL khách sạn hoặc chuyến bay nếu chỉ có câu "tôi muốn đi Đà Nẵng". Nếu bot tự đoán ngày, dữ liệu trả về sẽ sai lệch. Việc ép bot hỏi lại giúp thu thập đủ tham số bắt buộc (required parameters) trước khi kích hoạt Function Calling.
+* **Đưa ra 2 phương án (Tối ưu tiện nghi & Tiết kiệm) và cách xử lý ngân sách thấp:**
+    * **Cái thêm vào:** Định hướng cách tư vấn tài chính cho bot.
+    * **Lý do:** Giúp bot thể hiện đúng tính cách "am hiểu thực tế" và "thân thiện". Thay vì báo lỗi "Ngân sách quá thấp không đi được", bot biết cách hạ kỳ vọng xuống (chuyển sang homestay) để giữ chân người dùng trong luồng hội thoại.
+
+### 2. Bổ sung vào phần `<tools_instruction>` (Khai báo Function Calling)
+
+* **Định nghĩa rõ điều kiện kích hoạt và tham số bắt buộc cho từng Tool:**
+    * **Cái thêm vào:** Mô tả chi tiết khi nào dùng `search_flights`, khi nào dùng `Google Hotels` và các input bắt buộc (Điểm đi, điểm đến, ngày tháng, giá tiền...).
+    * **Lý do:** Đây là phần "sống còn" của Function Calling. LLM chỉ là bộ não phân tích ngôn ngữ, nó cần biết rõ *hàm này làm nhiệm vụ gì* và *cần những biến (variables) nào* để truyền vào JSON. Nếu không mô tả rõ, LLM sẽ truyền thiếu tham số, dẫn đến API bên dưới hệ thống của bạn báo lỗi (Bad Request).
+
+### 3. Bổ sung vào phần `<constraints>` (Rào chắn an toàn)
+
+* **Kịch bản từ chối (Fallback kịch bản chuyển hướng):**
+    * **Cái thêm vào:** Hướng dẫn bot bẻ lái câu chuyện ("Trọng tâm của mình là du lịch...") khi bị hỏi lan man.
+    * **Lý do:** Tránh việc bot phản hồi một cách máy móc như *"Tôi là AI, tôi không thể làm điều này"*. Nó giúp giữ nguyên persona (nhân vật) là một người bạn tư vấn du lịch.
+* **Cấm ảo giác (Hallucinate) về giá cả:**
+    * **Cái thêm vào:** Ràng buộc tuyệt đối không được tự bịa số liệu tài chính mà bắt buộc phải dựa vào Tool.
+    * **Lý do:** LLM có bản năng "chiều lòng" người dùng bằng cách tự sinh ra các mức giá nghe có vẻ hợp lý nhưng lại không có thật. Ràng buộc này ép bot phải hoạt động ở trạng thái *Grounded* (dựa trên dữ liệu thực tế từ API trả về).
+* **Cấm tư vấn Y tế/Pháp lý (Thuốc men, lách luật Visa):**
+    * **Cái thêm vào:** Giới hạn vùng an toàn (Safety).
+    * **Lý do:** Trong quá trình chuẩn bị du lịch, khách hay hỏi về thuốc say xe hoặc cách làm giả giấy tờ visa. Việc rào trước điều này giúp ứng dụng của bạn tránh được các rắc rối liên đới về trách nhiệm pháp lý hoặc sức khỏe.
+

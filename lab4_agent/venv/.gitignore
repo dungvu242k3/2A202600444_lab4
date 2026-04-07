@@ -1,0 +1,19 @@
+# API keys và biến môi trường (Tuyệt đối không push file này lên Git)
+.env
+
+# Các thư mục và file hệ thống của Virtual Environment (Không cần push vì dung lượng nặng và phụ thuộc máy)
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+lib64/
+
+# Cache của Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Mac OS/Windows system files
+.DS_Store
+Thumbs.db
